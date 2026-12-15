@@ -35,6 +35,7 @@
       <a class="btn btn-primary" href="#subjects">Start learning</a>
       <a class="btn btn-ghost" href="#quiz">Take a quiz</a>
     </div>
+    <p class="hero-ai">🤖 Meet <strong>Pius</strong> — your AI learning friend in the corner of this page. He'll greet you by name, teach you, quiz you, and chat like a friend. Tap the robot to say hello!</p>
     <ul class="hero-points">
       <li>✓ Short, clear lessons</li>
       <li>✓ Instant quiz feedback</li>
@@ -98,6 +99,33 @@
   <p class="footer-note">Works on any device with an internet connection.</p>
 </footer>
 
+<!-- Pius — AI learning companion -->
+<button id="piusFab" class="pius-fab" type="button" aria-label="Chat with Pius, your AI learning friend">
+  <span class="pius-fab-robot" aria-hidden="true">🤖</span>
+  <span class="pius-fab-name">Pius</span>
+</button>
+
+<section id="piusPanel" class="pius-panel" hidden aria-label="Chat with Pius">
+  <header class="pius-header">
+    <span class="pius-avatar big" aria-hidden="true">🤖</span>
+    <div class="pius-id">
+      <strong>Pius</strong>
+      <span class="pius-status">online · your learning friend</span>
+      <span class="pius-friendship"><span id="piusHearts" aria-label="Friendship level">♡♡♡♡♡</span> <span id="piusLevel">Just met</span></span>
+    </div>
+    <button id="piusVoice" class="pius-icon-btn" type="button" aria-label="Toggle Pius voice">🔇 Voice off</button>
+    <button id="piusClose" class="pius-icon-btn" type="button" aria-label="Close chat">✕</button>
+  </header>
+  <div id="piusMsgs" class="pius-msgs" aria-live="polite"></div>
+  <div id="piusChips" class="pius-chips"></div>
+  <form class="pius-input-row" onsubmit="return false;">
+    <button id="piusMic" class="pius-icon-btn" type="button" aria-label="Speak to Pius">🎤</button>
+    <input id="piusInput" type="text" placeholder="Chat with Pius… (try: quiz me)" autocomplete="off" aria-label="Message Pius">
+    <button id="piusSend" class="btn btn-primary" type="button">Send</button>
+  </form>
+</section>
+
 <script src="app.js"></script>
+<script src="assistant.js"></script>
 </body>
 </html>
