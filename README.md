@@ -25,7 +25,7 @@ No sign-up, no cost — all you need is an internet connection.
   - **Befriends you** — a friendship level (♥) that grows as you chat
   - **Remembers things** you teach it ("remember my dog is called Rex") and your favourite subject
   - Has moods, opinions, jokes and study tips — no server or API keys needed, it runs entirely in the browser
-- **Pius Premium 👑 — $4.10** — free users get 15 chats and 3 quizzes per day; Premium is **unlimited everything** plus a golden crown for Pius. Pay **$4.10 via Mobile Money to `256744062690`**, then enter the premium code you receive to unlock instantly (see "Premium codes" below)
+- **Pius Premium 👑 — UGX 7,000/month** — free users get 15 chats and 3 quizzes per day; Premium is **unlimited everything while active** plus a golden crown for Pius. The displayed amount is a rounded local-currency price based on the earlier USD $1.60 request. Payment activation is currently manual, not provider-verified (see "Premium codes" below).
 - **Search**, **dark mode**, and a fully **responsive** layout for phones, tablets and computers
 
 ## How to run it
@@ -50,8 +50,8 @@ python3 -m http.server 8000
 
 ## Premium codes (for the site owner)
 
-Premium is $4.10 via Mobile Money to `256744062690`. Because this is a static site
-with no server, payment is verified manually: when someone pays, send them a code.
+Premium is UGX 7,000 per month. The amount is a rounded local-currency price based on the earlier USD $1.60 request. Because this is a static site
+with no server or payment-provider integration, payment is not verified automatically: when someone pays, the site owner must verify it manually and send them a code. Do not treat the client-side code generator as secure payment validation.
 
 To generate a code, open the site in a browser, open the developer console (F12),
 and run:

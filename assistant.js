@@ -8,7 +8,7 @@
    ============================================================ */
 (function () {
   const LS_KEY = "pius-assistant-v1";
-  const PRICE = "$4.10";
+  const PRICE = "UGX 7,000/month";
   const PAY_NUMBER = "256744062690";
   const FREE_CHAT_LIMIT = 15;   // per day
   const FREE_QUIZ_LIMIT = 3;    // per day
@@ -106,7 +106,7 @@
   }
   function limitMessage(kind) {
     const left = kind === "quiz" ? FREE_QUIZ_LIMIT - S.usageQuizzes : FREE_CHAT_LIMIT - S.usageChats;
-    return `You've used your free ${kind === "quiz" ? "quizzes" : "chats"} for today (${left} left). 🤖💛\n\nGo Premium for ${PRICE} and chat with me unlimited — no limits, plus my golden crown! Tap the 👑 button to upgrade.`;
+      return `You've used your free ${kind === "quiz" ? "quizzes" : "chats"} for today (${left} left). 🤖💛\n\nGo Premium for ${PRICE} and get unlimited access for one month, plus my golden crown! Tap the 👑 button to upgrade.`;
   }
 
   /* ---------- Premium codes (owner-verifiable, no server) ---------- */
@@ -366,7 +366,7 @@
     if (/\b(premium|upgrade|price|cost|pay|buy|subscribe|unlimited)\b/.test(t)) {
       if (S.premium) return { text: "You're already Premium! 👑 Unlimited everything — chat as much as you like. You're a VIP in my circuits!", emotion: "excited" };
       setTimeout(openPremium, 600);
-      return { text: `👑 Pius Premium is ${PRICE} — one payment, unlimited everything: unlimited chats, quizzes, revision, coding help and editing. No more daily limits!\n\nPay with Mobile Money to ${PAY_NUMBER}, then enter your premium code. I've opened the upgrade panel for you!`, emotion: "wink" };
+      return { text: `👑 Pius Premium is ${PRICE} for one month — unlimited chats, quizzes, revision, coding help and editing while active.\n\nThe current site has no automatic payment verification. If you pay by Mobile Money to ${PAY_NUMBER}, the site owner must verify the payment and provide an activation code. I've opened the upgrade panel for you!`, emotion: "wink" };
     }
 
     /* --- birthday memory (any mode) --- */
