@@ -213,6 +213,20 @@ body {
 }
 .pius-icon-btn:hover { background: rgba(255, 255, 255, 0.35); }
 
+.pius-modebar {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--border);
+  background: var(--bg); font-size: 0.85rem;
+}
+.pius-modebar label { font-weight: 800; flex: none; }
+.pius-modebar select {
+  flex: none; max-width: 150px; padding: 0.35rem 0.5rem; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-family: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+}
+.pius-mode-hint { color: var(--muted); font-size: 0.78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pius-art { margin-top: 0.5rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.pius-art svg { display: block; width: 100%; height: auto; }
 .pius-msgs {
   flex: 1; overflow-y: auto; padding: 1rem 0.8rem;
   display: flex; flex-direction: column; gap: 0.7rem;

@@ -18,6 +18,10 @@ No sign-up, no cost — all you need is an internet connection.
   - **Coding help** — "write code to add two numbers" gives working Python/JS/HTML examples; paste code and say "fix my code" for debugging help
   - **Text editing** — "edit this: …" fixes grammar/spelling, "summarise this: …" shortens text
   - **Cyber-safety learning** — teaches ethical hacking basics and how to stay safe online (passwords, phishing, 2FA)
+  - **🎭 9 personality modes** — switch anytime with the Mode menu in the chat panel:
+    Friendly 🤖, Hacker 🥷 (ethical), Crypto Teacher ₿, Girlfriend 💕, Boyfriend 💙 (wholesome & caring),
+    Parent 👨‍👩‍👧, Rude 😤 (playful grumpy, never cruel), Birthday Wisher 🎂 (remembers your birthday and celebrates it!), Musician 🎵 (sings songs & plays melodies)
+  - **🎨 Beautiful designs** — Pius generates artwork (mandalas, rainbows, flowers, starry skies, sunsets, hearts) in chat — automatically when you're sad, or on request ("draw a rainbow", "make me happy")
   - **Befriends you** — a friendship level (♥) that grows as you chat
   - **Remembers things** you teach it ("remember my dog is called Rex") and your favourite subject
   - Has moods, opinions, jokes and study tips — no server or API keys needed, it runs entirely in the browser

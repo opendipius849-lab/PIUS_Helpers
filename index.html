@@ -189,6 +189,21 @@
     <button id="piusVoice" class="pius-icon-btn" type="button" aria-label="Toggle Pius voice">🔇 Voice off</button>
     <button id="piusClose" class="pius-icon-btn" type="button" aria-label="Close chat">✕</button>
   </header>
+  <div class="pius-modebar">
+    <label for="piusMode">🎭 Mode</label>
+    <select id="piusMode" aria-label="Pius personality mode">
+      <option value="friendly">🤖 Friendly</option>
+      <option value="hacker">🥷 Hacker (ethical)</option>
+      <option value="crypto">₿ Crypto Teacher</option>
+      <option value="girlfriend">💕 Girlfriend</option>
+      <option value="boyfriend">💙 Boyfriend</option>
+      <option value="parent">👨‍👩‍👧 Parent</option>
+      <option value="rude">😤 Rude (grumpy)</option>
+      <option value="birthday">🎂 Birthday Wisher</option>
+      <option value="musician">🎵 Musician</option>
+    </select>
+    <span id="piusModeHint" class="pius-mode-hint"></span>
+  </div>
   <div id="piusMsgs" class="pius-msgs" aria-live="polite"></div>
   <div id="piusChips" class="pius-chips"></div>
   <form class="pius-input-row" onsubmit="return false;">

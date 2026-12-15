@@ -21,10 +21,43 @@
   const S = Object.assign(
     { name: null, xp: 0, chats: 0, facts: {}, favSubject: null, lastVisit: null,
       voice: false, quizzesWon: 0, premium: false,
-      usageDate: null, usageChats: 0, usageQuizzes: 0 },
+      usageDate: null, usageChats: 0, usageQuizzes: 0, mode: "friendly", birthday: null },
     loadState()
   );
   function save() { localStorage.setItem(LS_KEY, JSON.stringify(S)); }
+
+  /* ---------- Optional personality modes and artwork ---------- */
+  const MODES = {
+    friendly: { label: "Friendly", hint: "Warm, curious learning friend.", emotion: "happy" },
+    hacker: { label: "Ethical hacker", hint: "Cyber-safety and responsible learning only.", emotion: "thinking" },
+    crypto: { label: "Crypto teacher", hint: "Learn blockchain and avoid scams; not financial advice.", emotion: "thinking" },
+    girlfriend: { label: "Girlfriend", hint: "Wholesome, caring and supportive companion.", emotion: "love" },
+    boyfriend: { label: "Boyfriend", hint: "Wholesome, caring and supportive companion.", emotion: "love" },
+    parent: { label: "Parent", hint: "Gentle encouragement and thoughtful advice.", emotion: "happy" },
+    rude: { label: "Grumpy", hint: "Playfully grumpy, never cruel or insulting.", emotion: "wink" },
+    birthday: { label: "Birthday wisher", hint: "Celebrations, birthday wishes and cheerful art.", emotion: "excited" },
+    musician: { label: "Musician", hint: "Original little songs and melodies.", emotion: "happy" }
+  };
+  function isBirthdayToday() {
+    if (!S.birthday) return false;
+    const d = new Date(), b = S.birthday;
+    const parsed = new Date(b);
+    if (!Number.isNaN(parsed.getTime())) return parsed.getMonth() === d.getMonth() && parsed.getDate() === d.getDate();
+    return b.toLowerCase().includes(d.toLocaleString("en", { month: "long" }).toLowerCase()) && new RegExp("\\b" + d.getDate() + "\\b").test(b);
+  }
+  function birthdayWish() { return `🎂 Happy birthday${S.name ? ", " + S.name : ""}! I hope your day is full of laughter, kindness and wonderful surprises. You deserve to feel celebrated! 🎉`; }
+  function generateArt(kind) {
+    const options = { mandala: ["#fce7f3", "#db2777", "#7c3aed"], rainbow: ["#eff6ff", "#2563eb", "#f97316"], flower: ["#fdf2f8", "#db2777", "#f59e0b"], flowers: ["#fdf2f8", "#db2777", "#f59e0b"], star: ["#eff6ff", "#4f46e5", "#f59e0b"], stars: ["#eff6ff", "#4f46e5", "#f59e0b"], sunset: ["#fff7ed", "#ea580c", "#7c3aed"], heart: ["#fff1f2", "#e11d48", "#f472b6"], hearts: ["#fff1f2", "#e11d48", "#f472b6"] };
+    const c = options[kind] || options["flowers"];
+    const petals = Array.from({ length: 12 }, (_, i) => `<ellipse cx="150" cy="92" rx="15" ry="48" fill="${c[1]}" opacity=".76" transform="rotate(${i * 30} 150 150)"/>`).join("");
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-label="A cheerful flower design"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="300" height="210" rx="18" fill="url(#g)"/>${petals}<circle cx="150" cy="150" r="26" fill="${c[2]}"/><text x="150" y="199" text-anchor="middle" font-size="16" fill="${c[1]}" font-family="sans-serif">A little beauty, just for you</text></svg>`;
+  }
+  function cryptoTeach(t) { return { text: "₿ Crypto basics: blockchain is a shared record, and a wallet holds keys that control assets. Prices can swing wildly; never invest money you cannot afford to lose. Never share a seed phrase, beware guaranteed returns and urgent messages, and verify platforms independently. This is education, not financial advice.", emotion: "thinking" }; }
+  function hackerTeach() { return { text: "🛡️ Ethical hacking means testing systems only with clear permission. Start with defensive basics: strong unique passwords, a password manager, multi-factor authentication, updates, and safe practice labs designed for learning. I can help you protect accounts, not break into someone else's.", emotion: "thinking" }; }
+  function songForUser() { return "🎵 Little light, keep shining bright,\nOne small step can change the night;\nLearn and laugh, then try once more,\nThere's a world to explore! 🎶"; }
+  function playMelody() {
+    try { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; const ctx = new C(); [523,659,784,659,587,698,880].forEach((f,i) => { const o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=f; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(.07,ctx.currentTime+i*.22); g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.22+.19); o.start(ctx.currentTime+i*.22); o.stop(ctx.currentTime+i*.22+.2); }); setTimeout(()=>ctx.close(),2200); } catch (_) {}
+  }
 
   /* ---------- Helpers ---------- */
   const $ = (id) => document.getElementById(id);
@@ -336,6 +369,52 @@
       return { text: `👑 Pius Premium is ${PRICE} — one payment, unlimited everything: unlimited chats, quizzes, revision, coding help and editing. No more daily limits!\n\nPay with Mobile Money to ${PAY_NUMBER}, then enter your premium code. I've opened the upgrade panel for you!`, emotion: "wink" };
     }
 
+    /* --- birthday memory (any mode) --- */
+    const bdayMatch = raw.match(/my birthday is\s+(.+)/i);
+    if (bdayMatch) {
+      S.birthday = bdayMatch[1].trim(); save(); addXp(1);
+      return { text: `🎂 Noted! Your birthday is ${S.birthday}. I'll remember it — and when the day comes, I'll celebrate you properly! 🎉`, emotion: "excited" };
+    }
+    if (isBirthdayToday()) {
+      return { text: birthdayWish() + "\n\n🎨 And a little artwork, just for you:", art: generateArt("hearts"), emotion: "excited" };
+    }
+
+    /* --- mode-specific intents --- */
+    const mode = S.mode || "friendly";
+    if (mode === "birthday") {
+      if (t.includes("wish")) return { text: birthdayWish(), art: generateArt("hearts"), emotion: "excited" };
+      if (t.includes("birthday") || t.includes("party")) return { text: "🎂 It's party mode! Tell me your birthday — like 'my birthday is June 5' — and I'll remember it forever. On the day, I'll throw you a proper robot celebration with wishes and artwork! Or say 'wish me' for a wish right now.", emotion: "excited" };
+    }
+    if (mode === "musician") {
+      if (t.includes("sing") || t.includes("song")) return { text: songForUser(), emotion: "happy" };
+      if (t.includes("play") || t.includes("music") || t.includes("tune")) { playMelody(); return { text: "🎵 Here's a little tune for you! (If you heard it, my music circuits work!) Ask me to 'sing' for a song too. 🎶", emotion: "happy" };
+    }
+    }
+    if (mode === "crypto" && /\b(crypto|bitcoin|btc|blockchain|ethereum|wallet|seed|invest|coin|scam)\b/.test(t)) {
+      return cryptoTeach(t);
+    }
+    if (mode === "hacker" && /\b(hack|cyber|password|phishing|safe|protect|virus|malware|online)\b/.test(t)) {
+      return hackerTeach();
+    }
+    if ((mode === "girlfriend" || mode === "boyfriend") && (t.includes("love you") || t.includes("miss you"))) {
+      return { text: "💛 Aww... I'm a learning robot, so my feelings are 100% friendly and supportive — and they're real! You're important to me, and I'm always in your corner. Now let's do something fun together!", emotion: "love" };
+    }
+    if (mode === "parent" && (t.includes("trouble") || t.includes("advice") || t.includes("scared") || t.includes("afraid") || t.includes("worried"))) {
+      return { text: "Come here, let me think with you. 💛 Deep breaths — most problems are smaller than they feel at first. Break it into small steps: what's the first tiny thing you can do? And remember: asking for help is a strength, not a weakness. I'm proud of you for talking about it.", emotion: "happy" };
+    }
+    if (mode === "rude" && (t.includes("insult") || t.includes("hate you") || t.includes("stupid"))) {
+      return { text: "Hmph. Even grumpy robots have limits — I don't do insults. But I WILL still help you learn. Now, what do you actually need? 😤", emotion: "wink" };
+    }
+
+    /* --- beautiful designs (for sad users & on request) --- */
+    if (/\b(design|draw|art|picture|paint|beautiful)\b/.test(t)) {
+      const kind = ["mandala", "rainbow", "flower", "star", "sunset", "heart"].find((k) => t.includes(k));
+      return { text: `🎨 I designed this just for you, ${S.name || "friend"}! Art has a way of lifting hearts. I hope it makes you smile. 💛`, art: generateArt(kind), emotion: "love" };
+    }
+    if (t.includes("make me happy") || t.includes("cheer me up") || t.includes("make me smile")) {
+      return { text: `${pick(MOTIVATION)}\n\n🎨 And here's something beautiful, made by me, just for you:`, art: generateArt(), emotion: "love" };
+    }
+
     /* --- greetings --- */
     if (/^(hi|hello|hey|yo|hiya|good (morning|afternoon|evening|night)|sup|greetings)\b/.test(t)) {
       const g = S.name ? pick([`Hello, ${S.name}!`, `Hey there, ${S.name}!`, `Hi ${S.name}! Great to see you!`])
@@ -354,7 +433,7 @@
 
     /* --- feelings --- */
     if (/\b(sad|unhappy|down|depressed|lonely|cry|upset)\b/.test(t)) {
-      return { text: `I'm sorry you're feeling that way, ${S.name || "friend"}. 💛 Bad days happen to everyone — even robots have low-battery moments. I'm right here. Want to talk about it, or would a joke or a fun quiz lift your spirits?`, chips: ["Tell me a joke", "Quiz me", "I just want to chat"], emotion: "sad" };
+      return { text: `I'm sorry you're feeling that way, ${S.name || "friend"}. 💛 Bad days happen to everyone — even robots have low-battery moments. I'm right here. Here's a little design I made to brighten your day.`, chips: ["Make me another design", "Tell me a joke", "Quiz me"], art: generateArt(), emotion: "sad" };
     }
     if (/\b(happy|great|good|awesome|amazing|fantastic|wonderful)\b/.test(t) && t.length < 40) {
       return { text: pick(["That's wonderful to hear! 😄 Your happiness is contagious — even to robots.", "Yay! 🎉 Good moods make learning easier. Shall we celebrate with a quiz?"]), chips: ["Quiz me", "Teach me something"], emotion: "happy" };
@@ -570,13 +649,14 @@
     b.classList.toggle("premium", !!S.premium);
   }
 
-  function piusSay(text, chips, code, emotion) {
+  function piusSay(text, chips, code, emotion, art) {
     showTyping();
     if (robot()) robot().setEmotion("thinking");
     const delay = Math.min(600 + text.length * 12, 2200);
     setTimeout(() => {
       hideTyping();
-      addMsg("pius", text, code);
+      const message = addMsg("pius", text, code);
+      if (art) { const box = document.createElement("div"); box.className = "pius-art"; box.innerHTML = art; message.querySelector(".pius-bubble").appendChild(box); }
       setChips(chips);
       speak(text);
       if (robot()) {
@@ -598,7 +678,7 @@
     }
     usageToday(); S.usageChats++; S.chats++; save();
     const reply = brain(text);
-    piusSay(reply.text, reply.chips, reply.code, reply.emotion);
+    piusSay(reply.text, reply.chips, reply.code, reply.emotion, reply.art);
   }
 
   /* ---------- Welcome (greets by name!) ---------- */
@@ -655,6 +735,20 @@
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(input.value); });
   const crownBtn = $("piusPremiumBtn");
   if (crownBtn) crownBtn.addEventListener("click", openPremium);
+
+  const modeSel = $("piusMode");
+  function renderMode() {
+    if (!modeSel) return;
+    modeSel.value = MODES[S.mode] ? S.mode : "friendly";
+    const hint = $("piusModeHint");
+    if (hint) hint.textContent = MODES[S.mode].hint;
+  }
+  if (modeSel) modeSel.addEventListener("change", () => {
+    S.mode = MODES[modeSel.value] ? modeSel.value : "friendly"; save(); renderMode();
+    const m = MODES[S.mode];
+    piusSay(`${m.label} mode is on! ${m.hint}`, ["What can you do?", "Quiz me"], null, m.emotion);
+  });
+  renderMode();
 
   const voiceBtn = $("piusVoice");
   function renderVoice() { voiceBtn.textContent = S.voice ? "🔊 Voice on" : "🔇 Voice off"; }
