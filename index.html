@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIUS Helpers — Free Basic Knowledge for Students</title>
+<meta name="description" content="PIUS Helpers is a free website that helps students and everyone learn basic knowledge. No sign-up, no cost — just an internet connection.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="PIUS Helpers home">
+    <span class="brand-mark" aria-hidden="true">P</span>
+    <span class="brand-text">PIUS <strong>Helpers</strong></span>
+  </a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#subjects">Subjects</a>
+    <a href="#lesson">Lessons</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#progress">My Progress</a>
+  </nav>
+  <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">Free · No sign-up · Just the internet</p>
+    <h1>Learn the basics, <span class="accent">one step at a time.</span></h1>
+    <p class="hero-sub">
+      PIUS Helpers is a simple learning site for students and anyone who wants to
+      build strong foundations in maths, science, English, computing and more.
+      Pick a subject, read a short lesson, then test yourself with a quiz.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#subjects">Start learning</a>
+      <a class="btn btn-ghost" href="#quiz">Take a quiz</a>
+    </div>
+    <ul class="hero-points">
+      <li>✓ Short, clear lessons</li>
+      <li>✓ Instant quiz feedback</li>
+      <li>✓ Progress saved on your device</li>
+    </ul>
+  </section>
+
+  <section id="subjects" class="section" aria-labelledby="subjects-heading">
+    <h2 id="subjects-heading">Choose a subject</h2>
+    <p class="section-sub">Search or tap a subject to see its lessons.</p>
+    <label class="search-wrap">
+      <span class="sr-only">Search subjects or lessons</span>
+      <input id="searchInput" type="search" placeholder="Search subjects or lessons… (e.g. fractions)" autocomplete="off">
+    </label>
+    <div id="subjectGrid" class="subject-grid" role="list"></div>
+    <p id="noResults" class="no-results" hidden>No matches found. Try another word.</p>
+  </section>
+
+  <section id="lesson" class="section" aria-labelledby="lesson-heading">
+    <h2 id="lesson-heading">Lesson</h2>
+    <p class="section-sub">Pick a lesson from a subject above to start reading.</p>
+    <div id="lessonList" class="lesson-list"></div>
+    <article id="lessonReader" class="lesson-reader" hidden>
+      <p class="lesson-kicker" id="lessonSubject"></p>
+      <h3 id="lessonTitle"></h3>
+      <div id="lessonBody"></div>
+      <div class="lesson-actions">
+        <button id="markDone" class="btn btn-primary" type="button">Mark as read ✓</button>
+        <button id="goQuiz" class="btn btn-ghost" type="button">Test me on this →</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="quiz" class="section" aria-labelledby="quiz-heading">
+    <h2 id="quiz-heading">Quiz</h2>
+    <p class="section-sub">Answer all the questions. You get instant feedback and a score at the end.</p>
+    <div id="quizBox" class="quiz-box">
+      <p class="quiz-empty">Choose a lesson above and press <strong>“Test me on this”</strong>, or start a general quiz:</p>
+      <button id="generalQuiz" class="btn btn-primary" type="button">Start general quiz</button>
+    </div>
+  </section>
+
+  <section id="progress" class="section" aria-labelledby="progress-heading">
+    <h2 id="progress-heading">My progress</h2>
+    <p class="section-sub">Saved automatically in this browser — no account needed.</p>
+    <div class="progress-cards">
+      <div class="stat-card"><span id="statRead" class="stat-num">0</span><span class="stat-label">Lessons read</span></div>
+      <div class="stat-card"><span id="statQuizzes" class="stat-num">0</span><span class="stat-label">Quizzes taken</span></div>
+      <div class="stat-card"><span id="statBest" class="stat-num">—</span><span class="stat-label">Best quiz score</span></div>
+    </div>
+    <div class="progress-bar-wrap" aria-label="Overall completion">
+      <div id="progressBar" class="progress-bar" style="width:0%"></div>
+    </div>
+    <p id="progressText" class="progress-text">0% complete</p>
+    <button id="resetProgress" class="btn btn-ghost" type="button">Reset progress</button>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><strong>PIUS Helpers</strong> — free basic knowledge for students and everyone. Made with care. No fees, no sign-up.</p>
+  <p class="footer-note">Works on any device with an internet connection.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
