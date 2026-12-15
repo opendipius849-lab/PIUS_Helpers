@@ -159,6 +159,103 @@ body {
   border-top: 1px solid var(--border); margin-top: 2rem;
 }
 .footer-note { font-size: 0.9rem; }
+.hero-ai { color: var(--muted); max-width: 560px; margin: 1.25rem auto 0; }
+
+/* ---------- Pius AI companion ---------- */
+.pius-fab {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50;
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.6rem 1rem 0.6rem 0.7rem; border-radius: 999px;
+  border: none; cursor: pointer; font-family: inherit;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff; font-weight: 800; font-size: 1rem;
+  box-shadow: 0 8px 28px rgba(79, 70, 229, 0.45);
+  transition: transform 0.15s ease;
+}
+.pius-fab:hover { transform: translateY(-2px) scale(1.03); }
+.pius-fab-robot { font-size: 1.6rem; animation: pius-bob 2.4s ease-in-out infinite; }
+@keyframes pius-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.pius-fab.has-news::after {
+  content: ""; position: absolute; top: -2px; right: -2px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #ef4444; border: 2px solid var(--surface);
+  animation: pius-pulse 1.2s ease-in-out infinite;
+}
+@keyframes pius-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+
+.pius-panel {
+  position: fixed; right: 1.25rem; bottom: 5.5rem; z-index: 50;
+  width: min(380px, calc(100vw - 2rem)); height: min(560px, calc(100vh - 8rem));
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+.pius-header {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.7rem 0.8rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+}
+.pius-avatar {
+  display: inline-grid; place-items: center; flex: none;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25); font-size: 1.1rem;
+}
+.pius-avatar.big { width: 2.6rem; height: 2.6rem; font-size: 1.5rem; background: rgba(255,255,255,0.3); }
+.pius-id { display: flex; flex-direction: column; line-height: 1.25; margin-right: auto; }
+.pius-status { font-size: 0.78rem; opacity: 0.9; }
+.pius-friendship { font-size: 0.78rem; }
+.pius-icon-btn {
+  border: none; background: rgba(255, 255, 255, 0.2); color: #fff;
+  border-radius: 999px; padding: 0.35rem 0.6rem; cursor: pointer;
+  font-family: inherit; font-size: 0.8rem; font-weight: 700; flex: none;
+}
+.pius-icon-btn:hover { background: rgba(255, 255, 255, 0.35); }
+
+.pius-msgs {
+  flex: 1; overflow-y: auto; padding: 1rem 0.8rem;
+  display: flex; flex-direction: column; gap: 0.7rem;
+}
+.pius-msg { display: flex; gap: 0.45rem; align-items: flex-end; max-width: 88%; }
+.pius-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+.pius-bubble {
+  padding: 0.6rem 0.85rem; border-radius: 16px;
+  font-size: 0.95rem; line-height: 1.45; white-space: normal;
+}
+.pius-msg.pius .pius-bubble { background: var(--bg); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.pius-msg.user .pius-bubble { background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+.pius-bubble.typing { display: flex; gap: 4px; padding: 0.8rem 1rem; }
+.pius-bubble.typing span {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--muted);
+  animation: pius-typing 1s ease-in-out infinite;
+}
+.pius-bubble.typing span:nth-child(2) { animation-delay: 0.15s; }
+.pius-bubble.typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pius-typing { 0%, 100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(-4px); opacity: 1; } }
+
+.pius-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 0.8rem 0.6rem; }
+.pius-chip {
+  border: 1px solid var(--accent); color: var(--accent); background: transparent;
+  border-radius: 999px; padding: 0.35rem 0.8rem; cursor: pointer;
+  font-family: inherit; font-size: 0.82rem; font-weight: 700;
+}
+.pius-chip:hover { background: var(--accent); color: #fff; }
+
+.pius-input-row { display: flex; gap: 0.5rem; padding: 0.7rem 0.8rem; border-top: 1px solid var(--border); }
+.pius-input-row .pius-icon-btn { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+.pius-input-row input {
+  flex: 1; min-width: 0; padding: 0.6rem 0.8rem; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  font-family: inherit; font-size: 0.95rem;
+}
+.pius-input-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pius-input-row .btn { padding: 0.55rem 1.1rem; }
+
+@media (max-width: 640px) {
+  .pius-panel { right: 0.75rem; bottom: 5rem; }
+  .pius-fab { right: 0.75rem; bottom: 0.75rem; }
+}
 
 @media (max-width: 640px) {
   .main-nav { display: none; }
