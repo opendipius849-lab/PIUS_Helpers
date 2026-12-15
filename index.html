@@ -99,6 +99,77 @@
   <p class="footer-note">Works on any device with an internet connection.</p>
 </footer>
 
+<!-- Pius Robot — the emotional robot that lives on the page -->
+<div id="piusRobot" class="pius-robot" role="button" aria-label="Pius the robot — click to chat" title="Pius — click to chat!">
+  <div id="piusRobotBubble" class="pius-robot-bubble" hidden></div>
+  <button id="piusRobotHide" class="pius-robot-hide" type="button" aria-label="Hide Pius">✕</button>
+  <svg viewBox="0 0 120 150" aria-hidden="true">
+    <line x1="60" y1="16" x2="60" y2="28" stroke="#94a3b8" stroke-width="3"/>
+    <circle id="antennaBall" cx="60" cy="12" r="6" fill="#4f46e5"/>
+    <text id="crown" x="60" y="24" text-anchor="middle" font-size="22" style="display:none">👑</text>
+    <rect x="14" y="44" width="8" height="18" rx="4" fill="#94a3b8"/>
+    <rect x="98" y="44" width="8" height="18" rx="4" fill="#94a3b8"/>
+    <rect x="22" y="28" width="76" height="54" rx="16" fill="#c7d2fe"/>
+    <rect x="30" y="36" width="60" height="38" rx="10" fill="#1a1d2e"/>
+    <g id="eyes-normal">
+      <circle cx="48" cy="52" r="5" fill="#7dd3fc"/>
+      <circle cx="72" cy="52" r="5" fill="#7dd3fc"/>
+    </g>
+    <g id="eyes-happy" style="display:none">
+      <path d="M42 54 Q48 46 54 54" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M66 54 Q72 46 78 54" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="eyes-star" style="display:none">
+      <text x="48" y="58" text-anchor="middle" font-size="15" fill="#fbbf24">★</text>
+      <text x="72" y="58" text-anchor="middle" font-size="15" fill="#fbbf24">★</text>
+    </g>
+    <g id="eyes-heart" style="display:none">
+      <text x="48" y="58" text-anchor="middle" font-size="15" fill="#f472b6">♥</text>
+      <text x="72" y="58" text-anchor="middle" font-size="15" fill="#f472b6">♥</text>
+    </g>
+    <g id="eyes-sad" style="display:none">
+      <circle cx="48" cy="54" r="4.5" fill="#7dd3fc"/>
+      <circle cx="72" cy="54" r="4.5" fill="#7dd3fc"/>
+      <path d="M42 44 L54 48" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M78 44 L66 48" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="eyes-think" style="display:none">
+      <circle cx="50" cy="52" r="5" fill="#7dd3fc"/>
+      <circle cx="74" cy="52" r="5" fill="#7dd3fc"/>
+    </g>
+    <g id="eyes-sleepy" style="display:none">
+      <path d="M42 52 L54 52" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+      <path d="M66 52 L78 52" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="eyes-surprised" style="display:none">
+      <circle cx="48" cy="52" r="7" fill="#ffffff"/>
+      <circle cx="72" cy="52" r="7" fill="#ffffff"/>
+      <circle cx="48" cy="52" r="3" fill="#1a1d2e"/>
+      <circle cx="72" cy="52" r="3" fill="#1a1d2e"/>
+    </g>
+    <g id="eyes-wink" style="display:none">
+      <circle cx="48" cy="52" r="5" fill="#7dd3fc"/>
+      <path d="M66 52 Q72 46 78 52" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <path id="mouth" d="M48 62 Q60 70 72 62" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g id="fxHearts" style="display:none">
+      <text x="18" y="30" font-size="13" fill="#f472b6">♥</text>
+      <text x="96" y="24" font-size="11" fill="#f472b6">♥</text>
+    </g>
+    <text id="fxZzz" x="88" y="26" font-size="14" font-weight="bold" fill="#818cf8" style="display:none">Z z</text>
+    <rect x="34" y="86" width="52" height="32" rx="10" fill="#a5b4fc"/>
+    <circle id="chestLight" cx="60" cy="102" r="7" fill="#4f46e5"/>
+    <rect x="46" y="112" width="28" height="4" rx="2" fill="#818cf8"/>
+    <rect id="armL" x="20" y="90" width="10" height="24" rx="5" fill="#94a3b8"/>
+    <rect id="armR" x="90" y="90" width="10" height="24" rx="5" fill="#94a3b8"/>
+    <rect id="legL" x="44" y="118" width="10" height="16" rx="4" fill="#64748b"/>
+    <rect id="legR" x="66" y="118" width="10" height="16" rx="4" fill="#64748b"/>
+    <ellipse cx="49" cy="136" rx="9" ry="4" fill="#475569"/>
+    <ellipse cx="71" cy="136" rx="9" ry="4" fill="#475569"/>
+  </svg>
+</div>
+<button id="piusRobotRestore" class="pius-robot-restore" type="button" hidden aria-label="Show Pius the robot">🤖 Show Pius</button>
+
 <!-- Pius — AI learning companion -->
 <button id="piusFab" class="pius-fab" type="button" aria-label="Chat with Pius, your AI learning friend">
   <span class="pius-fab-robot" aria-hidden="true">🤖</span>
@@ -113,6 +184,8 @@
       <span class="pius-status">online · your learning friend</span>
       <span class="pius-friendship"><span id="piusHearts" aria-label="Friendship level">♡♡♡♡♡</span> <span id="piusLevel">Just met</span></span>
     </div>
+    <span id="piusBadge" class="pius-badge">FREE</span>
+    <button id="piusPremiumBtn" class="pius-icon-btn" type="button" aria-label="Go Premium">👑</button>
     <button id="piusVoice" class="pius-icon-btn" type="button" aria-label="Toggle Pius voice">🔇 Voice off</button>
     <button id="piusClose" class="pius-icon-btn" type="button" aria-label="Close chat">✕</button>
   </header>
@@ -125,7 +198,35 @@
   </form>
 </section>
 
+<!-- Pius Premium upgrade panel -->
+<div id="premiumModal" class="premium-modal" hidden role="dialog" aria-modal="true" aria-labelledby="premiumTitle">
+  <div class="premium-card">
+    <button id="premiumClose" class="premium-close" type="button" aria-label="Close">✕</button>
+    <div class="premium-crown" aria-hidden="true">👑</div>
+    <h3 id="premiumTitle">Pius Premium — $4.10</h3>
+    <p class="premium-sub">One payment. Unlimited everything, forever.</p>
+    <ul class="premium-perks">
+      <li>♾️ Unlimited chats with Pius</li>
+      <li>🧠 Unlimited quizzes &amp; revision sessions</li>
+      <li>💻 Unlimited coding help &amp; text editing</li>
+      <li>👑 Golden crown for Pius + VIP badge</li>
+    </ul>
+    <div class="premium-pay">
+      <p><strong>Step 1 — Pay with Mobile Money</strong></p>
+      <p class="premium-number">256744062690</p>
+      <p class="premium-note">Send <strong>$4.10</strong> to this number (MTN / Airtel Mobile Money).</p>
+      <p><strong>Step 2 — Enter your premium code</strong></p>
+      <p class="premium-note">After payment, you'll receive a code like <code>PIUS-ABC-DEFGH</code>. Enter it below to unlock Premium instantly.</p>
+    </div>
+    <label class="premium-label" for="premiumCode">Premium code</label>
+    <input id="premiumCode" class="premium-input" type="text" placeholder="PIUS-XXX-XXXXX" autocomplete="off">
+    <button id="premiumActivate" class="btn btn-primary premium-activate" type="button">Activate Premium 👑</button>
+    <p id="premiumMsg" class="premium-msg" aria-live="polite"></p>
+  </div>
+</div>
+
 <script src="app.js"></script>
+<script src="robot.js"></script>
 <script src="assistant.js"></script>
 </body>
 </html>
